@@ -1,6 +1,12 @@
+
 <div class="pagina-escrever-comentarios">
 
-  <button class="botao-voltar" routerLink="/ver-post" aria-label="Voltar">
+  <button
+    class="botao-voltar"
+    type="button"
+    [routerLink]="['/comentarios', postId]"
+    aria-label="Voltar para comentários">
+
     <svg viewBox="0 0 24 24" fill="none" stroke="black"
       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M15 18l-6-6 6-6"></path>
@@ -8,7 +14,32 @@
   </button>
 
   <div class="cartao-escrever-comentarios">
-    <p>Escreva seu comentario</p>
+
+    <textarea
+      [(ngModel)]="conteudo"
+      maxlength="300"
+      placeholder="Escreva seu comentário..."
+      aria-label="Escreva seu comentário">
+    </textarea>
+
+    <span class="contador-caracteres">
+      {{ conteudo.length }}/300
+    </span>
+
+    @if (erro) {
+      <p class="mensagem-erro">{{ erro }}</p>
+    }
+
+    <button
+      class="botao-publicar"
+      type="button"
+      [disabled]="!conteudo.trim() || enviando || postId <= 0"
+      (click)="publicarComentario()">
+
+      {{ enviando ? 'PUBLICANDO...' : 'PUBLICAR' }}
+
+    </button>
+
   </div>
 
 </div>

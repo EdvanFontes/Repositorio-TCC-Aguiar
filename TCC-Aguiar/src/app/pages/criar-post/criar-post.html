@@ -11,11 +11,30 @@
   </button>
 
   <!-- Cartão para anexar imagem -->
-  <section class="cartao-anexar-imagem">
+  <section
+    class="cartao-anexar-imagem"
+    (click)="campoArquivo.click()"
+  >
 
-    <p class="texto-anexar-imagem">
-      Anexar Imagem
-    </p>
+    @if (imagemSelecionada) {
+      <img
+        [src]="urlImagem"
+        alt="Pré-visualização da imagem selecionada"
+        class="previa-imagem"
+      />
+    } @else {
+      <p class="texto-anexar-imagem">
+        Anexar Imagem
+      </p>
+    }
+
+    <input
+      #campoArquivo
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      hidden
+      (change)="selecionarImagem($event)"
+    />
 
   </section>
 
@@ -24,11 +43,27 @@
     class="campo-legenda"
     placeholder="Adicionar Legenda"
     aria-label="Adicionar legenda ao post"
+    maxlength="40"
+    [(ngModel)]="legenda"
   ></textarea>
 
+  <span class="contador-legenda">
+    {{ legenda.length }}/40
+  </span>
+
+  <!-- Mensagem de erro -->
+  @if (mensagemErro) {
+    <p class="mensagem-erro">{{ mensagemErro }}</p>
+  }
+
   <!-- Botão Postar -->
-  <button class="botao-postar" type="button">
-    Postar!
+  <button
+    class="botao-postar"
+    type="button"
+    [disabled]="enviando"
+    (click)="publicar()"
+  >
+    {{ enviando ? 'Enviando...' : 'Postar!' }}
   </button>
 
 </div>

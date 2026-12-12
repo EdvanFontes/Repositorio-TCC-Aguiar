@@ -1,10 +1,11 @@
+
 <div class="pagina-curtidas">
 
   <app-sidebar></app-sidebar>
 
   <h1 class="titulo-opcoes">Opções</h1>
 
-<!-- Botões de acessibilidade -->
+  <!-- Botões de acessibilidade -->
   <button class="botao-microfone" type="button" aria-label="Microfone">
     <svg viewBox="0 0 24 24" fill="none" stroke="black"
       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -30,9 +31,41 @@
 
   <section class="lista-posts-curtidos">
 
-    @for (post of posts; track post.id) {
-      <div class="cartao-post">
-      </div>
+    @if (carregando) {
+      <p>Carregando publicações...</p>
+    }
+
+    @else if (erro) {
+      <p>{{ erro }}</p>
+    }
+
+    @else if (posts.length === 0) {
+      <p>Você ainda não curtiu nenhuma publicação.</p>
+    }
+
+    @else {
+      @for (post of posts; track post.id) {
+        <article
+          class="cartao-post"
+          [routerLink]="['/ver-post', post.id]"
+        >
+          <img
+            class="imagem-post"
+            [src]="'http://localhost:3000' + post.image"
+            [alt]="'Publicação de ' + post.username"
+          >
+
+          <div class="informacoes-post">
+            <span class="usuario-post">
+              &#64;{{ post.username }}
+            </span>
+
+            <p class="legenda-post">
+              {{ post.caption }}
+            </p>
+          </div>
+        </article>
+      }
     }
 
   </section>

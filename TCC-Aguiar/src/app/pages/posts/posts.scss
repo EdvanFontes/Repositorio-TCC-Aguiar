@@ -9,18 +9,13 @@
 
 .pagina-posts {
   position: relative;
-
   width: 100%;
   min-height: 100dvh;
   height: auto;
-
   box-sizing: border-box;
   display: flow-root;
-
   overflow: visible;
-
   background-color: #a4c7e9;
-
   padding-bottom: 0;
 }
 
@@ -28,21 +23,15 @@
 
 .titulo-posts {
   position: absolute;
-
   top: clamp(12px, 2.44vh, 36px);
   left: 0;
-
   width: 100%;
   margin: 0;
-
   color: #2b2b87;
-
   font-family: "Poppins", sans-serif;
   font-size: clamp(64px, 6.67vw, 110px);
   font-weight: 800;
-
   text-align: center;
-
   z-index: 2;
 }
 
@@ -51,33 +40,26 @@
 .botao-microfone,
 .botao-libras {
   position: absolute;
-
   width: clamp(80px, 8.33vw, 120px);
   height: clamp(80px, 8.33vw, 120px);
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: none;
   border-radius: 30px;
-
   cursor: default;
-
   z-index: 2;
 }
 
 .botao-microfone {
   left: 14.72vw;
   top: 12.21vh;
-
   background-color: #f4a261;
 }
 
 .botao-libras {
   left: 27.36vw;
   top: 12.21vh;
-
   background-color: #7960e8;
 }
 
@@ -91,34 +73,24 @@
 
 .botao-fazer-post {
   position: absolute;
-
   left: 73.33vw;
   top: 12.21vh;
-
   width: 23.61vw;
   height: 11.72vh;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 8px;
   box-sizing: border-box;
-
   background-color: #bc93ee;
   border: none;
   border-radius: 20px;
-
   color: #ffffff;
-
   font-family: "Poppins", sans-serif;
   font-size: clamp(28px, 2.5vw, 48px);
   font-weight: 700;
-
   text-align: center;
-
   cursor: pointer;
-
   z-index: 2;
 }
 
@@ -126,30 +98,82 @@
 
 .lista-posts {
   display: grid;
-
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
+  align-items: start;
   column-gap: 2.5vw;
   row-gap: 3.71vh;
-
   width: 84.17vw;
-
   margin-left: 14.17vw;
   margin-top: 26.76vh;
 }
 
-/* Pré-visualização individual */
+/* Cartão individual */
 
 .cartao-post {
   width: 100%;
-  height: clamp(220px, 27.34vh, 295px);
-
+  min-height: 340px;
   box-sizing: border-box;
-
+  display: flex;
+  flex-direction: column;
   background-color: #ffffff;
-  border-radius: 0;
-
+  border-radius: 12px;
+  overflow: hidden;
   cursor: pointer;
+}
+
+/* Informações do autor */
+
+.informacoes-autor {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  font-family: "Poppins", sans-serif;
+  color: #000000;
+}
+
+.informacoes-autor strong {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.informacoes-autor span {
+  font-size: 13px;
+  color: #666666;
+}
+
+/* Imagem da publicação */
+
+.imagem-post {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background-color: #eeeeee;
+}
+
+/* Legenda */
+
+.legenda-post {
+  margin: 0;
+  padding: 12px 14px 16px;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* Estados de carregamento, erro e feed vazio */
+
+.estado-posts {
+  width: 84.17vw;
+  margin: 30vh 0 0 14.17vw;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
 }
 
 /* Faixa inferior */
@@ -163,13 +187,10 @@ app-faixa-inferior {
 /* Telas médias */
 
 @media (max-width: 1100px) and (min-width: 701px) {
-
   .lista-posts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     width: calc(100% - 260px);
     margin-left: 230px;
-
     column-gap: 24px;
     row-gap: 30px;
   }
@@ -183,12 +204,16 @@ app-faixa-inferior {
     width: 72px;
     height: 72px;
   }
+
+  .estado-posts {
+    width: calc(100% - 260px);
+    margin-left: 230px;
+  }
 }
 
 /* Celulares */
 
 @media (max-width: 700px) {
-
   .pagina-posts {
     padding: 16px;
     padding-bottom: 0;
@@ -197,8 +222,7 @@ app-faixa-inferior {
   .titulo-posts {
     position: relative;
     top: auto;
-
-    font-size: clamp(48px, 12vw, 72px); 
+    font-size: clamp(48px, 12vw, 72px);
   }
 
   .botao-microfone,
@@ -211,14 +235,21 @@ app-faixa-inferior {
 
   .lista-posts {
     grid-template-columns: 1fr;
-
     width: 100%;
     margin: 30px 0 0;
-
     gap: 24px;
   }
 
   .cartao-post {
-    height: 280px;
+    min-height: 340px;
+  }
+
+  .imagem-post {
+    height: 230px;
+  }
+
+  .estado-posts {
+    width: 100%;
+    margin: 30px 0 0;
   }
 }

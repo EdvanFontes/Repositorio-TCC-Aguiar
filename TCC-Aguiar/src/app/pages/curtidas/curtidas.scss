@@ -1,10 +1,22 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+/* Estrutura principal */
+
 .pagina-curtidas {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  box-sizing: border-box;
+  display: flow-root;
   background-color: #a4c7e9;
   overflow: visible;
-  padding-bottom: clamp(190px, 20vh, 240px);
+  padding-bottom: 190px;
 }
 
 /* Título superior */
@@ -15,7 +27,6 @@
   left: 0;
   width: 100%;
   margin: 0;
-
   color: #2b2b87;
   font-family: "Poppins", sans-serif;
   font-size: clamp(64px, 6.67vw, 110px);
@@ -60,20 +71,15 @@
 
 .titulo-curtidas {
   position: absolute;
-
   left: 18.26vw;
   top: 32.52vh;
-
   width: 76vw;
   height: 10.94vh;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background-color: #ffffff;
   border-radius: clamp(30px, 2.78vw, 53px);
-
   color: #000000;
   font-family: "Poppins", sans-serif;
   font-size: clamp(32px, 4.17vw, 80px);
@@ -84,31 +90,144 @@
 /* Lista de posts */
 
 .lista-posts-curtidos {
-  position: relative;
-
-  width: 84.86vw;
-  margin-left: 14.17vw;
-
-  padding-top: 52.05vh;
-
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-
-  column-gap: 2.78vw;
-  row-gap: 3.91vh;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 2.5vw;
+  row-gap: 3.71vh;
+  width: 84.17vw;
+  margin-left: 14.17vw;
+  padding-top: 52.05vh;
 }
 
-/* Cards */
+/* Cartões */
 
 .cartao-post {
   width: 100%;
-  height: clamp(220px, 27.34vh, 295px);
-
+  min-height: 340px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
 }
 
-/* Rolagem */
+/* Imagem da publicação */
 
-.pagina-curtidas {
-  height: auto;
+.imagem-post {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background-color: #eeeeee;
+}
+
+/* Informações do post */
+
+.informacoes-post {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  font-family: "Poppins", sans-serif;
+  color: #000000;
+}
+
+.usuario-post {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Legenda */
+
+.legenda-post {
+  margin: 0;
+  padding: 0;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* Estados de carregamento, erro e lista vazia */
+
+.lista-posts-curtidos > p {
+  grid-column: 1 / -1;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Faixa inferior */
+
+app-faixa-inferior {
+  display: block;
+  position: relative;
+  margin-top: 40px;
+}
+
+/* Telas médias */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+  .lista-posts-curtidos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(100% - 260px);
+    margin-left: 230px;
+    column-gap: 24px;
+    row-gap: 30px;
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 700px) {
+  .pagina-curtidas {
+    padding: 16px;
+    padding-bottom: 190px;
+  }
+
+  .titulo-opcoes {
+    position: relative;
+    top: auto;
+    font-size: clamp(48px, 12vw, 72px);
+  }
+
+  .botao-microfone,
+  .botao-libras {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+
+  .titulo-curtidas {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: 80px;
+    margin-top: 30px;
+    font-size: clamp(24px, 7vw, 36px);
+  }
+
+  .lista-posts-curtidos {
+    grid-template-columns: 1fr;
+    width: 100%;
+    margin: 30px 0 0;
+    padding-top: 0;
+    gap: 24px;
+  }
+
+  .cartao-post {
+    min-height: 340px;
+  }
+
+  .imagem-post {
+    height: 230px;
+  }
 }

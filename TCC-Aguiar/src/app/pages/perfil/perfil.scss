@@ -128,6 +128,56 @@
   border-radius: 50%;
 }
 
+/* Botão para alterar foto */
+
+.escolher-foto {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background-color: rgba(43, 43, 135, 0.85);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(12px, 1vw, 18px);
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* Botão para remover foto */
+
+.remover-foto {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #f4a261;
+  color: #2b2b87;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.remover-foto:hover {
+  background-color: #e98c48;
+}
+
+.remover-foto[hidden],
+.escolher-foto[hidden] {
+  display: none !important;
+}
+
 /* Nome do usuário */
 
 .username-usuario {
@@ -176,6 +226,31 @@
 
 .seguidores {
   top: 53.42vh;
+}
+
+/* Botão de editar perfil */
+
+.editar-perfil {
+  position: absolute;
+  left: 74.17vw;
+  top: 10.16vh;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(24px, 2.64vw, 50.7px);
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.editar-perfil svg {
+  width: clamp(28px, 2.5vw, 48px);
+  height: clamp(28px, 2.5vw, 48px);
 }
 
 /* Cartão da biografia */
@@ -271,6 +346,10 @@
     left: 40%;
     width: 35%;
   }
+
+  .editar-perfil {
+  left: 75%;
+}
 }
 
 @media (max-width: 700px) {

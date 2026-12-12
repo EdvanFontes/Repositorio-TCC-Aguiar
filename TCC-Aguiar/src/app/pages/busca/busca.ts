@@ -18,15 +18,17 @@ export class Busca {
 
   constructor(private router: Router) {}
 
-  pesquisar(): void {
-    const username = this.termoBusca.trim();
+pesquisar(): void {
+  const query = this.termoBusca.trim();
 
-    if (!username) {
-      return;
-    }
-
-    this.router.navigate(['/resultados-busca'], {
-      queryParams: { username }
-    });
+  if (!query) {
+    return;
   }
+
+  this.router.navigate(['/resultados-busca'], {
+    queryParams: { q: query }
+  });
+}
+
+
 }

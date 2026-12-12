@@ -9,23 +9,19 @@
 }
 
 /* Botão voltar */
-
 .botao-voltar {
   position: absolute;
-
   left: clamp(16px, 1.67vw, 32px);
   top: clamp(16px, 1.67vh, 32px);
-
   width: clamp(50px, 4.17vw, 80px);
   height: clamp(50px, 4.17vw, 80px);
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background-color: transparent;
   border: none;
   cursor: pointer;
+  z-index: 2;
 }
 
 .botao-voltar svg {
@@ -34,47 +30,34 @@
 }
 
 /* Cartão da imagem */
-
 .cartao-imagem-post {
   position: absolute;
-
   left: 4.17vw;
   top: 6.19vh;
-
   width: 90.07vw;
   height: 79.59vh;
-
   background-color: #ffffff;
   border-radius: clamp(20px, 1.74vw, 33px);
-
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
-/* Texto provisório */
-
-.texto-imagem-post {
-  margin: 0;
-
-  color: #000000;
-  font-family: "Poppins", sans-serif;
-  font-size: clamp(32px, 3.33vw, 64px);
-  font-weight: 500;
-  text-align: center;
+/* Imagem da publicação */
+.imagem-publicacao {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* Data e usuário */
-
 .informacoes-post {
   position: absolute;
-
   left: 72.08vw;
   top: 88.28vh;
-
   width: 28.33vw;
   height: 10.55vh;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -84,7 +67,6 @@
 .data-post,
 .username-post {
   margin: 0;
-
   color: #000000;
   font-family: "Poppins", sans-serif;
   font-size: clamp(16px, 1.67vw, 32px);
@@ -93,18 +75,13 @@
 }
 
 /* Legenda */
-
 .legenda-post {
   position: absolute;
-
   left: 50%;
   top: 88vh;
-
   transform: translateX(-50%);
-
   width: 50vw;
   margin: 0;
-
   color: #000000;
   font-family: "Poppins", sans-serif;
   font-size: clamp(24px, 2.5vw, 48px);
@@ -113,13 +90,10 @@
 }
 
 /* Botões de interação */
-
 .botoes-interacao {
   position: absolute;
-
   left: clamp(16px, 1.67vw, 32px);
   bottom: clamp(16px, 2vh, 30px);
-
   display: flex;
   align-items: center;
   gap: clamp(15px, 1.67vw, 32px);
@@ -129,11 +103,9 @@
 .botao-comentar {
   width: clamp(50px, 4.17vw, 80px);
   height: clamp(50px, 4.17vw, 80px);
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background-color: transparent;
   border: none;
   cursor: pointer;
@@ -143,4 +115,17 @@
 .botao-comentar svg {
   width: 75%;
   height: 75%;
+}
+
+/* Mensagens */
+.mensagem-carregamento {
+  position: absolute;
+  top: 45%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(20px, 2vw, 32px);
+  text-align: center;
 }

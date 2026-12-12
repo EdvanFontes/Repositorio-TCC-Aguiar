@@ -15,7 +15,7 @@ export class Opcoes {
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    public router: Router
   ) {}
 
   sairDaConta(): void {

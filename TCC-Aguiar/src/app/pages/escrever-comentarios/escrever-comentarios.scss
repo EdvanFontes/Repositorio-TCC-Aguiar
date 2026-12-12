@@ -1,31 +1,44 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.pagina-escrever-comentarios {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #a4c7e9;
+  overflow: hidden;
+}
+
+/* BOTÃO VOLTAR */
+
 .botao-voltar {
   position: absolute;
   left: clamp(16px, 1.67vw, 32px);
   top: clamp(16px, 1.67vh, 32px);
   width: clamp(50px, 4.17vw, 80px);
   height: clamp(50px, 4.17vw, 80px);
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: transparent;
   border: none;
   cursor: pointer;
+  z-index: 2;
 }
 
 .botao-voltar svg {
   width: 75%;
   height: 75%;
 }
-.pagina-escrever-comentarios {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  min-height: 100vh;
-  background-color: #a4c7e9;
-  overflow: hidden;
-}
+
+/* CARTÃO DE ESCRITA */
 
 .cartao-escrever-comentarios {
   position: absolute;
@@ -33,20 +46,106 @@
   top: 6.19vh;
   width: 90.07vw;
   height: 79.59vh;
-
+  box-sizing: border-box;
+  padding: 5%;
   background-color: white;
   border-radius: clamp(20px, 1.74vw, 33px);
-
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 20px;
 }
 
-.cartao-escrever-comentarios p {
-  margin: 0;
-  color: black;
+/* CAMPO DE TEXTO */
+
+.cartao-escrever-comentarios textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 25px;
+  resize: none;
+  border: 2px solid #d5d5d5;
+  border-radius: 20px;
+  outline: none;
+  color: #000000;
+  background-color: #ffffff;
   font-family: "Poppins", sans-serif;
-  font-size: clamp(32px, 3.33vw, 64px);
-  font-weight: 500;
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 400;
+}
+
+.cartao-escrever-comentarios textarea:focus {
+  border-color: #bc93ee;
+}
+
+.cartao-escrever-comentarios textarea::placeholder {
+  color: #777777;
+}
+
+/* CONTADOR */
+
+.contador-caracteres {
+  align-self: flex-end;
+  color: #555555;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+}
+
+/* MENSAGEM DE ERRO */
+
+.mensagem-erro {
+  margin: 0;
+  color: #c62828;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
   text-align: center;
+}
+
+/* BOTÃO PUBLICAR */
+
+.botao-publicar {
+  width: 35%;
+  min-height: 65px;
+  background-color: #bc93ee;
+  border: none;
+  border-radius: 30px;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao-publicar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+  .pagina-escrever-comentarios {
+    min-height: 100dvh;
+  }
+
+  .cartao-escrever-comentarios {
+    left: 5%;
+    top: 12vh;
+    width: 90%;
+    height: 78vh;
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .cartao-escrever-comentarios textarea {
+    padding: 15px;
+    font-size: 18px;
+  }
+
+  .botao-publicar {
+    width: 75%;
+    min-height: 55px;
+    font-size: 20px;
+  }
 }

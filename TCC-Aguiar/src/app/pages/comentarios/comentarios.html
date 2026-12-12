@@ -1,7 +1,12 @@
 
 <div class="pagina-comentarios">
 
-  <button class="botao-voltar" type="button" routerLink="/ver-post" aria-label="Voltar">
+  <button
+    class="botao-voltar"
+    type="button"
+    [routerLink]="['/ver-post', postId]"
+    aria-label="Voltar para publicação">
+
     <svg viewBox="0 0 24 24" fill="none" stroke="black"
       stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M15 18l-6-6 6-6"></path>
@@ -10,58 +15,59 @@
 
   <h1 class="titulo-comentarios">Comentários</h1>
 
-  <button class="botao-comente" type="button" routerLink="/escrever-comentarios">
+  <button
+    class="botao-comente"
+    type="button"
+    [routerLink]="['/escrever-comentarios', postId]">
     COMENTE
   </button>
 
-  <!-- Comentário 1 -->
-  <div class="estrutura-comentario estrutura-1">
-    <div class="foto-comentario"></div>
-    <span class="identificacao-comentario">Comentário<br>de Username</span>
-  </div>
+  <section class="lista-comentarios">
 
-  <div class="cartao-comentario cartao-1">
-    <p>Comentário de Username</p>
-  </div>
+    @if (carregando) {
+      <p class="mensagem-comentarios">Carregando comentários...</p>
+    }
 
-  <!-- Comentário 2 -->
-  <div class="estrutura-comentario estrutura-2">
-    <div class="foto-comentario"></div>
-    <span class="identificacao-comentario">Comentário<br>de Username</span>
-  </div>
+    @else if (erro) {
+      <p class="mensagem-comentarios">{{ erro }}</p>
+    }
 
-  <div class="cartao-comentario cartao-2">
-    <p>Comentário de Username</p>
-  </div>
+    @else if (comentarios.length === 0) {
+      <p class="mensagem-comentarios">
+        Esta publicação ainda não possui comentários.
+      </p>
+    }
 
-  <!-- Comentário 3 -->
-  <div class="estrutura-comentario estrutura-3">
-    <div class="foto-comentario"></div>
-    <span class="identificacao-comentario">Comentário<br>de Username</span>
-  </div>
+    @else {
+      @for (comentario of comentarios; track comentario.id) {
 
-  <div class="cartao-comentario cartao-3">
-    <p>Comentário de Username</p>
-  </div>
+        <article class="item-comentario">
 
-  <!-- Comentário 4 -->
-  <div class="estrutura-comentario estrutura-4">
-    <div class="foto-comentario"></div>
-    <span class="identificacao-comentario">Comentário<br>de Username</span>
-  </div>
+          <div class="estrutura-comentario">
 
-  <div class="cartao-comentario cartao-4">
-    <p>Comentário de Username</p>
-  </div>
+            <div class="foto-comentario">
+              @if (comentario.profilePhoto) {
+                <img
+                  [src]="'http://localhost:3000' + comentario.profilePhoto"
+                  [alt]="'Foto de ' + comentario.username">
+              }
+            </div>
 
-  <!-- Comentário 5 -->
-  <div class="estrutura-comentario estrutura-5">
-    <div class="foto-comentario"></div>
-    <span class="identificacao-comentario">Comentário<br>de Username</span>
-  </div>
+            <span class="identificacao-comentario">
+              {{ comentario.username }}
+            </span>
 
-  <div class="cartao-comentario cartao-5">
-    <p>Comentário de Username</p>
-  </div>
+          </div>
+
+          <div class="cartao-comentario">
+            <p>{{ comentario.content }}</p>
+          </div>
+
+        </article>
+
+      }
+    }
+
+  </section>
 
 </div>

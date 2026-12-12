@@ -9,13 +9,14 @@
   position: relative;
   display: flow-root;
   width: 100%;
-  min-height: 205vh;
+  min-height: 100dvh;
   box-sizing: border-box;
   background-color: #a4c7e9;
   overflow-x: hidden;
+  padding-bottom: 8vh;
 }
 
-// BOTÃO VOLTAR
+/* BOTÃO VOLTAR */
 
 .botao-voltar {
   position: absolute;
@@ -37,7 +38,7 @@
   height: 100%;
 }
 
-// TÍTULO
+/* TÍTULO */
 
 .titulo-comentarios {
   position: absolute;
@@ -53,7 +54,7 @@
   z-index: 2;
 }
 
-// BOTÃO COMENTE
+/* BOTÃO COMENTE */
 
 .botao-comente {
   position: absolute;
@@ -74,23 +75,42 @@
   cursor: pointer;
 }
 
-// ESTRUTURA VERDE - IGUAL À PÁGINA AMIGOS
+/* LISTA DINÂMICA */
+
+.lista-comentarios {
+  display: flex;
+  flex-direction: column;
+  gap: 2.15vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 20.21vh;
+}
+
+/* CADA COMENTÁRIO */
+
+.item-comentario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.37vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ESTRUTURA VERDE */
 
 .estrutura-comentario {
-  position: absolute;
-  left: 3.125vw;
+  position: relative;
+  margin-left: 3.125vw;
   width: calc((84.86vw - 3.2vw) / 3);
-  height: 11.72vh;
+  min-height: 11.72vh;
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  padding: 0;
   background-color: #edffa4;
-  border: none;
   border-radius: 53px;
 }
 
-// FOTO
+/* FOTO */
 
 .foto-comentario {
   position: absolute;
@@ -101,55 +121,42 @@
   aspect-ratio: 1 / 1;
   background-color: #b9b9b9;
   border-radius: 50%;
+  overflow: hidden;
 }
 
-// IDENTIFICAÇÃO
+.foto-comentario img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* IDENTIFICAÇÃO */
 
 .identificacao-comentario {
   position: absolute;
   left: 30%;
-  top: 16.67%;
+  top: 50%;
+  transform: translateY(-50%);
   color: #000000;
   font-family: "Poppins", sans-serif;
   font-size: clamp(22px, 2.5vw, 48px);
   font-weight: 700;
   text-align: left;
-  line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
-// POSIÇÕES DAS ESTRUTURAS VERDES
-
-.estrutura-1 {
-  top: 20.21vh;
-}
-
-.estrutura-2 {
-  top: 55.76vh;
-}
-
-.estrutura-3 {
-  top: 91.31vh;
-}
-
-.estrutura-4 {
-  top: 126.86vh;
-}
-
-.estrutura-5 {
-  top: 162.40vh;
-}
-
-// CARTÕES BRANCOS DOS COMENTÁRIOS
+/* CARTÃO BRANCO */
 
 .cartao-comentario {
-  position: absolute;
-  left: 3.125vw;
+  margin-left: 3.125vw;
   width: 92.01vw;
-  height: 20.31vh;
+  min-height: 20.31vh;
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  padding: 25px;
   background-color: #ffffff;
   border-radius: clamp(10px, 1.39vw, 20px);
 }
@@ -161,26 +168,76 @@
   font-size: clamp(24px, 3vw, 58px);
   font-weight: 500;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
-// POSIÇÕES DOS CARTÕES BRANCOS
+/* MENSAGENS */
 
-.cartao-1 {
-  top: 33.30vh;
+.mensagem-comentarios {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 30px;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
 }
 
-.cartao-2 {
-  top: 68.85vh;
-}
+/* CELULARES */
 
-.cartao-3 {
-  top: 104.39vh;
-}
+@media (max-width: 700px) {
+  .pagina-comentarios {
+    padding-bottom: 50px;
+  }
 
-.cartao-4 {
-  top: 139.94vh;
-}
+  .titulo-comentarios {
+    font-size: clamp(42px, 10vw, 64px);
+  }
 
-.cartao-5 {
-  top: 175.49vh;
+  .botao-voltar {
+    width: 45px;
+    height: 45px;
+  }
+
+  .botao-comente {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 60%;
+    height: 65px;
+    margin: 110px 5% 25px auto;
+    font-size: 24px;
+  }
+
+  .lista-comentarios {
+    padding-top: 0;
+    gap: 25px;
+  }
+
+  .item-comentario {
+    gap: 10px;
+  }
+
+  .estrutura-comentario {
+    margin-left: 5%;
+    width: 85%;
+    min-height: 85px;
+    border-radius: 35px;
+  }
+
+  .identificacao-comentario {
+    font-size: 20px;
+  }
+
+  .cartao-comentario {
+    margin-left: 5%;
+    width: 90%;
+    min-height: 130px;
+    padding: 20px;
+  }
+
+  .cartao-comentario p {
+    font-size: 20px;
+  }
 }

@@ -111,15 +111,15 @@ export const routes: Routes = [
     component: CriarPost,
     canActivate: [authGuard]
   },
-  { path: 'ver-post',
+  { path: 'ver-post/:id',
     component: VerPost,
     canActivate: [authGuard]
   },
-  { path: 'comentarios',
+  { path: 'comentarios/:id',
     component: Comentarios,
     canActivate: [authGuard]
   },
-  { path: 'escrever-comentarios',
+  { path: 'escrever-comentarios/:id',
     component: EscreverComentarios,
     canActivate: [authGuard]
   },

@@ -15,10 +15,11 @@ import { UserService } from '../../services/user.service';
 export class ResultadosBusca implements OnInit {
 
   usuarios: any[] = [];
+  posts: any[] = [];
   carregando = false;
   erro = '';
 
-    constructor(
+  constructor(
     private route: ActivatedRoute,
     private userService: UserService,
     private router: Router,
@@ -27,30 +28,26 @@ export class ResultadosBusca implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParamMap.subscribe(params => {
-      const username = params.get('username');
+      const query = params.get('q');
 
-      if (!username?.trim()) {
+      if (!query?.trim()) {
         this.usuarios = [];
+        this.posts = [];
         return;
       }
 
       this.carregando = true;
       this.erro = '';
 
-      this.userService.searchUsers(username).subscribe({
-          next: (resposta) => {
-  console.log('RESPOSTA RECEBIDA:', resposta);
-  console.log('USUÁRIOS:', resposta.users);
-
-  this.usuarios = resposta.users ?? [];
-  this.carregando = false;
-  this.cdr.detectChanges();
-
-  console.log('CARREGANDO:', this.carregando);
-  console.log('LISTA:', this.usuarios);
-},
+      this.userService.searchAll(query).subscribe({
+        next: (resposta) => {
+          this.usuarios = resposta.users ?? [];
+          this.posts = resposta.posts ?? [];
+          this.carregando = false;
+          this.cdr.detectChanges();
+        },
         error: (erro) => {
-          console.error('Erro ao pesquisar usuários:', erro);
+          console.error('Erro ao realizar pesquisa:', erro);
           this.erro = 'Não foi possível carregar os resultados.';
           this.carregando = false;
           this.cdr.detectChanges();
@@ -58,7 +55,11 @@ export class ResultadosBusca implements OnInit {
       });
     });
   }
-    abrirPerfil(id: number): void {
+
+  abrirPerfil(id: number): void {
     this.router.navigate(['/perfil-alheio', id]);
   }
+abrirPost(id: number): void {
+  this.router.navigate(['/ver-post', id]);
+}
 }
