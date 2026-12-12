@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/authGuard';
 import { Inicio } from './pages/inicio/inicio';
-import { Login } from './login/login';
-import { Cadastro } from './cadastro/cadastro';
+import { Login } from './pages/login/login';
+import { Cadastro } from './pages/cadastro/cadastro';
 import { Sidebar } from './components/sidebar/sidebar';
 import { Home } from './pages/home/home';
 import { Notificacoes } from './pages/notificacoes/notificacoes';
@@ -14,6 +15,7 @@ import { VerPost } from './pages/ver-post/ver-post';
 import { Comentarios } from './pages/comentarios/comentarios';
 import { EscreverComentarios } from './pages/escrever-comentarios/escrever-comentarios';
 import { Perfil } from './pages/perfil/perfil';
+import { PerfilAlheio } from './pages/perfil-alheio/perfil-alheio';
 import { Amigos } from './pages/amigos/amigos';
 import { Seguidores } from './pages/seguidores/seguidores';
 import { Admin } from './pages/admin/admin';
@@ -51,110 +53,148 @@ export const routes: Routes = [
   },
   {
     path: 'sidebar',
-    component: Sidebar
+    component: Sidebar,
+    canActivate: [authGuard]
   },
   {
     path: 'admin',
-    component: Admin
+    component: Admin,
+    canActivate: [authGuard]
   },
   { path: 'admin-opcoes',
-    component: AdminOpcoes
+    component: AdminOpcoes,
+    canActivate: [authGuard]
   },
   { path: 'usuarios-admin',
-    component: UsuariosAdmin
+    component: UsuariosAdmin,
+    canActivate: [authGuard]
   },
   { path: 'excluir-usuarios',
-    component: ExcluirUsuarios
+    component: ExcluirUsuarios,
+    canActivate: [authGuard]
   },
   { path: 'denuncias-admin',
-    component: DenunciasAdmin
+    component: DenunciasAdmin,
+    canActivate: [authGuard]
   },
   { path: 'ler-denuncia',
-    component: LerDenuncia
+    component: LerDenuncia,
+    canActivate: [authGuard]
   },
   { path: 'home',
-    component: Home
+    component: Home,
+    canActivate: [authGuard]
   },
   {
     path: 'notificacoes',
-    component: Notificacoes
+    component: Notificacoes,
+    canActivate: [authGuard]
   },
   { path: 'busca',
-    component: Busca
+    component: Busca,
+    canActivate: [authGuard]
   },
   {
     path: 'resultados-busca',
-    component: ResultadosBusca
+    component: ResultadosBusca,
+    canActivate: [authGuard]
   },
   { path: 'resultados-nao-encontrados',
-    component: ResultadosNaoEncontrados
+    component: ResultadosNaoEncontrados,
+    canActivate: [authGuard]
   },
   { path: 'posts',
-    component: Posts
+    component: Posts,
+    canActivate: [authGuard]
   },
   { path: 'criar-post',
-    component: CriarPost
+    component: CriarPost,
+    canActivate: [authGuard]
   },
   { path: 'ver-post',
-    component: VerPost
+    component: VerPost,
+    canActivate: [authGuard]
   },
   { path: 'comentarios',
-    component: Comentarios
+    component: Comentarios,
+    canActivate: [authGuard]
   },
   { path: 'escrever-comentarios',
-    component: EscreverComentarios
+    component: EscreverComentarios,
+    canActivate: [authGuard]
   },
   { 
     path: 'perfil',
-    component: Perfil
+    component: Perfil,
+    canActivate: [authGuard]
+  },
+    {
+    path: 'perfil-alheio/:id',
+    component: PerfilAlheio,
+    canActivate: [authGuard]
   },
   { path: 'amigos',
-    component: Amigos
+    component: Amigos,
+    canActivate: [authGuard]
   },
   { path: 'seguidores',
-    component: Seguidores
+    component: Seguidores,
+    canActivate: [authGuard]
   },
   {
     path: 'opcoes',
-    component: Opcoes
+    component: Opcoes,
+    canActivate: [authGuard]
   },
   { path: 'confirmar-senha',
-    component: ConfirmarSenha
+    component: ConfirmarSenha,
+    canActivate: [authGuard]
   },
   { path: 'alterar-nome-usuario',
-    component: AlterarNomeUsuario
+    component: AlterarNomeUsuario,
+    canActivate: [authGuard]
   },
   { path: 'alterar-senha',
-    component: AlterarSenha
+    component: AlterarSenha,
+    canActivate: [authGuard]
   },
   { path: 'curtidas',
-    component: Curtidas
+    component: Curtidas,
+    canActivate: [authGuard]
   },
   { path: 'denuncia',
-    component: Denuncia    
+    component: Denuncia,
+    canActivate: [authGuard]    
   },
   { path: 'denunciar',
-    component: Denunciar
+    component: Denunciar,
+    canActivate: [authGuard]
   },
   { path: 'excluir-conta',
-    component: ExcluirConta
+    component: ExcluirConta,
+    canActivate: [authGuard]
   },
   { path: 'mensagem-exclusao',
-    component: MensagemExclusao
+    component: MensagemExclusao,
+    canActivate: [authGuard]
   },
   { path: 'conta-excluida',
-    component: ContaExcluida
+    component: ContaExcluida,
+    canActivate: [authGuard]
   },
   {
     path: 'contato',
-    component: Contato
+    component: Contato,
+    canActivate: [authGuard]
   },
   {
   path: 'especificidades',
-  component: Especificidades
+  component: Especificidades,
+  canActivate: [authGuard]
 },
 {
   path: 'texto-especificidade-tea',
-  component: TextoEspecificidadeTea
+  component: TextoEspecificidadeTea,
+  canActivate: [authGuard]
 }
 ];

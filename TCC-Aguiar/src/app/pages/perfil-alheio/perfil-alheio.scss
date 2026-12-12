@@ -1,0 +1,343 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+/* Estrutura principal */
+
+.pagina-perfil {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background-color: #a4c7e9;
+}
+
+/* Título */
+
+.titulo-perfil {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(64px, 6.67vw, 110px);
+  font-weight: 800;
+  text-align: center;
+  z-index: 2;
+}
+
+/* Botões de acessibilidade */
+
+.botao-microfone,
+.botao-libras {
+  position: absolute;
+  right: clamp(16px, 1.25vw, 36px);
+  width: clamp(80px, 8.33vw, 120px);
+  height: clamp(80px, 8.33vw, 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 30px;
+  cursor: default;
+  z-index: 2;
+}
+
+.botao-microfone {
+  top: 24.3vh;
+  background-color: #f4a261;
+}
+
+.botao-libras {
+  top: 41.7vh;
+  background-color: #7960e8;
+}
+
+.botao-microfone svg,
+.botao-libras svg {
+  width: 75%;
+  height: 75%;
+}
+
+/* Indicador de neurodivergência */
+
+.indicador-neurodivergente {
+  position: absolute;
+  left: 15.56vw;
+  top: 9.77vh;
+  width: 18.06vw;
+  height: 5.18vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 53px;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(16px, 1.32vw, 25.3px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.indicador-neurodivergente[hidden] {
+  display: none !important;
+}
+
+/* Cartão de identificação */
+
+.cartao-usuario {
+  position: absolute;
+  left: 15.56vw;
+  top: 15.53vh;
+  width: 18.06vw;
+  height: 29.3vh;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 27px;
+}
+
+/* Foto de perfil */
+
+.foto-perfil {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  transform: translateX(-50%);
+  width: 11.11vw;
+  height: 11.11vw;
+  max-width: 213px;
+  max-height: 213px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #b9d9ed;
+}
+
+.imagem-perfil {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Nome do usuário */
+
+.username-usuario {
+  position: absolute;
+  left: 0;
+  bottom: 5%;
+  width: 100%;
+  margin: 0;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(25px, 1.1vw, 21px);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Botões de amizade e seguidores */
+
+.cartao-informacao {
+  position: absolute;
+  left: 15.56vw;
+  width: 18.06vw;
+  height: 5.86vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 5px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 27px;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(15px, 1.45vw, 27px);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.cartao-informacao:hover {
+  background-color: #f2f2ff;
+}
+
+.amigos {
+  top: 46.15vh;
+}
+
+.seguidores {
+  top: 53.42vh;
+}
+
+/* Cartão da biografia */
+
+.cartao-bio {
+  position: absolute;
+  left: 38.06vw;
+  top: 16vh;
+  width: 47.22vw;
+  height: 43.75vh;
+  box-sizing: border-box;
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 27px;
+}
+
+/* Título da biografia */
+
+.titulo-bio {
+  width: 100%;
+  margin: 0;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(24px, 2.64vw, 50.7px);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Conteúdo da biografia */
+
+.conteudo-bio {
+  margin-top: 35px;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(22px, 2.36vw, 45.3px);
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Botão Ver Posts */
+
+.botao-ver-posts {
+  position: absolute;
+  left: 42.22vw;
+  top: 61.52vh;
+  width: 28.06vw;
+  height: 8.65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 53px;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(24px, 2.64vw, 50.7px);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Mensagem de erro */
+
+.mensagem-erro {
+  position: absolute;
+  top: 75vh;
+  width: 100%;
+  color: #b3261e;
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.mensagem-erro[hidden] {
+  display: none !important;
+}
+
+/* Telas menores */
+
+@media (max-width: 1100px) {
+  .pagina-perfil {
+    min-height: 1100px;
+  }
+
+  .cartao-bio {
+    left: 40%;
+    width: 55%;
+  }
+
+  .botao-ver-posts {
+    left: 40%;
+    width: 35%;
+  }
+}
+
+@media (max-width: 700px) {
+  .pagina-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100dvh;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .titulo-perfil {
+    position: relative;
+    top: auto;
+    font-size: clamp(48px, 12vw, 72px);
+  }
+
+  .botao-microfone,
+  .botao-libras {
+    display: none;
+  }
+
+  .indicador-neurodivergente,
+  .cartao-usuario,
+  .cartao-informacao,
+  .cartao-bio,
+  .botao-ver-posts {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+  }
+
+  .indicador-neurodivergente {
+    min-height: 56px;
+  }
+
+  .cartao-usuario {
+    height: 300px;
+  }
+
+  .foto-perfil {
+    width: 160px;
+    height: 160px;
+  }
+
+  .cartao-informacao {
+    height: 60px;
+  }
+
+  .cartao-bio {
+    min-height: 300px;
+  }
+
+  .botao-ver-posts {
+    min-height: 70px;
+  }
+
+  .mensagem-erro {
+    position: relative;
+    top: auto;
+  }
+
+  app-faixa-inferior {
+    width: 100%;
+    margin-top: 40px;
+    padding-top: 0;
+  }
+}

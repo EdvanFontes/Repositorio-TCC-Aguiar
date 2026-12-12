@@ -33,60 +33,122 @@
     </svg>
   </button>
 
-  <!-- Identificação de usuário neurodivergente -->
-  <div class="indicador-neurodivergente">
-    Usuário Neurodivergente
-  </div>
+  <!-- Opção de mostrar ou ocultar o indicador -->
+<button
+  class="alternar-neurodivergente"
+  type="button"
+  [hidden]="!modoEdicao"
+  (click)="neurodivergenteEditado = !neurodivergenteEditado"
+>
+  {{ neurodivergenteEditado ? 'Ocultar indicador' : 'Mostrar indicador' }}
+</button>
 
-  <!-- Cartão principal do perfil -->
+<div
+  class="indicador-neurodivergente"
+  [hidden]="modoEdicao ? !neurodivergenteEditado : !usuario?.neurodivergent"
+>
+  Usuário Neurodivergente
+</div>
+
   <section class="cartao-usuario">
 
-    <div class="foto-perfil"></div>
+    <div class="foto-perfil">
 
-    <h2 class="nome-usuario">USERNAME</h2>
+      <img
+        class="imagem-perfil"
+        [src]="previewFoto || ('http://localhost:3000' + (usuario?.profilePhoto || ''))"
+        [hidden]="removerFoto || (!previewFoto && !usuario?.profilePhoto)"
+        alt="Foto de perfil"
+      />
+
+      <label class="escolher-foto" [hidden]="!modoEdicao">
+        Alterar foto
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          (change)="selecionarFoto($event)"
+          hidden
+        />
+      </label>
+
+    </div>
+
+    <button
+  class="remover-foto"
+  type="button"
+  [hidden]="!modoEdicao || (!usuario?.profilePhoto && !previewFoto)"
+  (click)="removerFotoPerfil()"
+  title="Remover foto"
+  aria-label="Remover foto"
+>
+  <svg viewBox="0 0 24 24" width="19" height="19">
+    <path
+      d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</button>
+
+    <p class="username-usuario">
+      @{{ usuario?.username }}
+    </p>
 
   </section>
 
-  <!-- Amigos -->
-  <div class="cartao-informacao amigos">
-    Amigos
-  </div>
+  <div class="cartao-informacao amigos">Amigos</div>
+  <div class="cartao-informacao seguidores">Seguidores</div>
 
-  <!-- Seguidores -->
-  <div class="cartao-informacao seguidores">
-    Seguidores
-  </div>
-
-  <!-- Biografia -->
   <section class="cartao-bio">
 
-    <h2 class="titulo-bio">USERNAME'S BIO</h2>
+    <h2 class="titulo-bio">{{ usuario?.username }}'S BIO</h2>
 
-    <p class="conteudo-bio">bio ficticia</p>
+    <p
+      class="conteudo-bio"
+      [hidden]="modoEdicao"
+      (click)="abrirEdicao()"
+    >
+      {{ usuario?.bio || 'Clique aqui para adicionar uma biografia.' }}
+    </p>
+
+    <textarea
+      class="conteudo-bio"
+      [hidden]="!modoEdicao"
+      [value]="bioEditada"
+      (input)="bioEditada = $any($event.target).value"
+      placeholder="Escreva sua biografia..."
+    ></textarea>
+
+    <button
+      class="salvar-bio"
+      [hidden]="!modoEdicao"
+      type="button"
+      (click)="salvarEdicao()"
+      title="Salvar alterações"
+    >
+      ✓
+    </button>
+
+    <p [hidden]="!mensagemEdicao">{{ mensagemEdicao }}</p>
 
   </section>
 
-  <!-- Editar perfil -->
-  <div class="editar-perfil">
-
+  <button class="editar-perfil" type="button" (click)="abrirEdicao()">
     <span>Editar</span>
-
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 20H21"
         fill="none" stroke="black" stroke-width="2"
         stroke-linecap="round"/>
-
       <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"
         fill="none" stroke="black" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-
-  </div>
-
-  <!-- Acesso aos posts -->
-  <button class="botao-ver-posts" type="button">
-    Ver Posts
   </button>
+
+  <button class="botao-ver-posts" type="button">Ver Posts</button>
 
   <app-faixa-inferior></app-faixa-inferior>
 

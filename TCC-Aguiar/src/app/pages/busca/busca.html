@@ -14,12 +14,14 @@
 
   <div class="barra-busca">
     <input
-      type="text"
-      placeholder="Buscar..."
-      aria-label="Buscar usuários, posts ou palavras-chave"
-    >
+  type="text"
+  placeholder="Buscar..."
+  aria-label="Buscar usuários"
+  [(ngModel)]="termoBusca"
+  (keyup.enter)="pesquisar()"
+>
 
-    <button type="button" aria-label="Pesquisar">
+    <button type="button" aria-label="Pesquisar" (click)="pesquisar()">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <circle
           cx="42"

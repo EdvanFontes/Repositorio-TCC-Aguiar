@@ -41,45 +41,43 @@
   <!-- Título dos resultados -->
   <h2 class="titulo-resultados">RESULTADOS DA SUA BUSCA</h2>
 
-  <!-- RESULTADO 1: USUÁRIO -->
-  <button class="resultado-usuario usuario-1" type="button">
-    <div class="foto-usuario"></div>
-    <span class="nome-usuario">Username</span>
-  </button>
+  <!-- Resultados dos usuários -->
+  @if (carregando) {
+    <p class="mensagem-resultados">Carregando usuários...</p>
+  } @else if (erro) {
+    <p class="mensagem-resultados">{{ erro }}</p>
+  } @else if (usuarios.length > 0) {
 
-  <!-- RESULTADO 2: POST -->
-  <div class="resultado-post post-2">
-    <div class="imagem-post"></div>
+    <div class="lista-usuarios">
 
-    <div class="informacoes-post">
-      <p>Post de Username</p>
-      <p>Título: Exemplo de título</p>
-      <p>Data: 25/11/2026</p>
+      @for (usuario of usuarios; track usuario.id) {
+        <button
+          class="resultado-usuario"
+          type="button"
+          (click)="abrirPerfil(usuario.id)"
+        >
+          <div class="foto-usuario">
+            @if (usuario.profilePhoto) {
+              <img
+                [src]="'http://localhost:3000' + usuario.profilePhoto"
+                [alt]="'Foto de perfil de ' + usuario.username"
+              >
+            }
+          </div>
+
+          <span class="nome-usuario">
+            @{{ usuario.username }}
+          </span>
+        </button>
+      }
+
     </div>
-  </div>
 
-  <!-- RESULTADO 3: USUÁRIO -->
-  <button class="resultado-usuario usuario-3" type="button">
-    <div class="foto-usuario"></div>
-    <span class="nome-usuario">Username</span>
-  </button>
-
-  <!-- RESULTADO 4: POST -->
-  <div class="resultado-post post-4">
-    <div class="imagem-post"></div>
-
-    <div class="informacoes-post">
-      <p>Post de Username</p>
-      <p>Título: Exemplo de título</p>
-      <p>Data: 27/11/2026</p>
-    </div>
-  </div>
-
-  <!-- RESULTADO 5: USUÁRIO -->
-  <button class="resultado-usuario usuario-5" type="button">
-    <div class="foto-usuario"></div>
-    <span class="nome-usuario">Username</span>
-  </button>
+  } @else {
+    <p class="mensagem-resultados">
+      Nenhum usuário encontrado.
+    </p>
+  }
 
   <app-faixa-inferior></app-faixa-inferior>
 
